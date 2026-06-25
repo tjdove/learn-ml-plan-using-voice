@@ -79,6 +79,10 @@ never committed** — a trained model is effectively a clone of my voice. Raw au
 derived transcripts, and all model artifacts (checkpoints, LoRA adapters, `*.safetensors`,
 etc.) are excluded by [`.gitignore`](.gitignore) and must never be staged or pushed.
 
+**Voice data lives in `/home/dove/voice-data` and models in `/home/dove/models`** — both
+intentionally **outside this repo and untracked**. Scripts reach them via
+[`scripts/config.sh`](scripts/config.sh); no data or model paths are ever committed as files.
+
 ## Tooling philosophy
 
 System-wide dependencies (ffmpeg, CUDA, drivers, Docker, broadly-used Python libs) belong to

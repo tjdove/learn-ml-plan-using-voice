@@ -16,6 +16,9 @@ trl>=0.9               # higher-level SFT / preference training loops
 bitsandbytes>=0.43     # quantization — the engine behind QLoRA
 safetensors>=0.4       # adapter / checkpoint serialization
 
+# --- Dataset prep: transcription (doc 02 Stage 1d, scripts/03_transcribe.py) ---
+faster-whisper>=1.0    # GPU Whisper via CTranslate2; models land in HF_HOME cache
+
 # --- Audio I/O for dataset assembly (ffmpeg itself is a system-stack tool) ---
 soundfile>=0.12        # read/write WAV clips
 librosa>=0.10          # resampling / audio feature handling

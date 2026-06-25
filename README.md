@@ -86,3 +86,5 @@ the **local AI node / system stack**, not this repo — documented in a setup no
 committed as binaries. Only tooling specific to *this* learning project lives here (e.g. a
 project-scoped Python venv + `requirements.txt`). The venv stays gitignored; the
 requirements file is committed.
+
+See **[`SETUP.md`](SETUP.md)** to recreate the environment.

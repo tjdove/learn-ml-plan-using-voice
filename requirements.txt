@@ -1,0 +1,29 @@
+# Project-scoped Python deps for the voice fine-tuning experiments.
+# These live in this repo's venv (.venv/, gitignored) — NOT the system stack.
+#
+# Python: use 3.12 (the ML stack has no wheels for 3.14 yet). See SETUP.md.
+#
+# PyTorch is intentionally NOT pinned here — it must match your CUDA build and
+# is installed separately from the PyTorch index. See SETUP.md for the command.
+#   e.g.  pip install torch --index-url https://download.pytorch.org/whl/cu124
+
+# --- The transferable HuggingFace adaptation stack (doc 01 "transferable toolkit") ---
+transformers>=4.44
+peft>=0.12             # LoRA / PEFT
+accelerate>=0.33       # device / precision / distributed orchestration
+datasets>=2.20         # data loading, train/val handling
+trl>=0.9               # higher-level SFT / preference training loops
+bitsandbytes>=0.43     # quantization — the engine behind QLoRA
+safetensors>=0.4       # adapter / checkpoint serialization
+
+# --- Audio I/O for dataset assembly (ffmpeg itself is a system-stack tool) ---
+soundfile>=0.12        # read/write WAV clips
+librosa>=0.10          # resampling / audio feature handling
+
+# --- Training observability & eval (doc 02 stages 2-3) ---
+tensorboard>=2.17      # read the loss curve
+scipy>=1.13            # cosine similarity for speaker-embedding eval
+
+# NOTE: the official Qwen3-TTS training script/collator and its TTS-specific deps
+# come from the upstream repo/model card — add those per its instructions rather
+# than guessing them here.

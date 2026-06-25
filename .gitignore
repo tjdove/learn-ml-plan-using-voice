@@ -1,0 +1,75 @@
+# ─────────────────────────────────────────────────────────────────────────
+# PRIVACY: this repo is PUBLIC. Voice data and trained voice models are
+# personal — effectively a clone of my voice — and must NEVER be committed.
+# ─────────────────────────────────────────────────────────────────────────
+
+# Audio / video data (raw and processed)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.aac
+
+# Data / audio directories
+data/
+audio/
+wav_raw/
+segments/
+clips/
+dataset/
+datasets/
+
+# Transcripts derived from my voice (the supervision signal)
+*.srt
+*.vtt
+transcripts/
+manifests/
+*.jsonl
+
+# Model artifacts: checkpoints, LoRA adapters, weights
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.onnx
+checkpoints/
+checkpoint-*/
+adapters/
+out/
+outputs/
+runs/
+wandb/
+
+# Python environments
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.python-version
+
+# Caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+~/.cache/huggingface/
+hf_cache/
+*.log
+
+# Editor / OS cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp

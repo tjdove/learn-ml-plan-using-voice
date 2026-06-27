@@ -57,6 +57,34 @@ the model matches against — no training happens. That's why it's instant, and 
 "drifts" between generations: nothing was learned, you're just conditioning each run. Hold
 onto this — it makes the jump to LoRA much more intuitive.
 
+**Worked example — what ICL captures vs. what it invents (timbre vs. prosody):**
+The first zero-shot clone of my own voice made this distinction tangible, and it generalizes
+to *every* ICL task, not just voice. There are two separable things in "sounds like me":
+
+- **Timbre** — the acoustic color of the voice, the thing that makes it identifiably *mine*.
+  This came through immediately at zero-shot. It's the property most directly present in the
+  reference sample, so conditioning on the sample reproduces it well.
+- **Prosody / cadence** — rhythm, pacing, stress, the melodic contour of how I actually move
+  through a sentence. This was noticeably *off* — recognizably me, but with a different
+  cadence.
+
+Why the split? ICL conditions on a short reference; it doesn't *learn* a model of the
+speaker. Timbre is a relatively static property the model can lift from the sample. Cadence
+is a *generative pattern* that has to be produced fresh for every new sentence — and because
+nothing was learned, the model fills that in from its own priors rather than from me. Same
+root cause as the drift: re-generate a sentence and the cadence (and sometimes the timbre)
+shifts, because each run re-improvises the parts the reference didn't pin down.
+
+**The general principle:** in-context learning reliably transfers *static, present-in-the-
+context properties* (a voice's color, a format you've shown, a tone you've exemplified) but
+only *approximates the generative patterns* it has to produce anew each time (rhythm,
+long-range consistency, style under novel inputs). It conditions; it does not internalize.
+This is exactly the gap the right-hand side of the spectrum closes — **fine-tuning teaches
+the generative pattern itself.** In voice terms: timbre you essentially get for free at
+zero-shot, so the marginal value of a LoRA fine-tune (Stage 3) is teaching the model *your
+prosody* — the cadence zero-shot can only guess at. Noticing this gap firsthand is the
+clearest possible motivation for moving right on the axis.
+
 **Rule of thumb:** Always exhaust prompting before moving right. Most problems die here.
 
 ---
